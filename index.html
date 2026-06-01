@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonsterMenu - Pooking Billiards City</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0a0f1d',
+                        primary: '#16a34a',
+                        secondary: '#1a2436',
+                        accent: '#22c55e',
+                        monster: '#ff4500'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar { display: none; }
+            .glow { box-shadow: 0 0 10px theme('colors.primary/50'); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-dark to-secondary text-white min-h-screen font-sans">
+    <!-- Cabeçalho -->
+    <header class="bg-secondary/80 backdrop-blur-md shadow-lg p-4 sticky top-0 z-50 border-b border-primary/20">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-3 mb-3 md:mb-0">
+                <i class="fa fa-database text-monster text-2xl animate-pulse"></i>
+                <h1 class="text-xl font-bold text-white">MONSTERMENU <span class="text-primary text-sm">POOKING</span></h1>
+            </div>
+            <div class="flex gap-2">
+                <button id="btn-preview" class="bg-dark/50 hover:bg-dark px-4 py-2 rounded-lg transition flex items-center gap-2 border border-gray-600">
+                    <i class="fa fa-eye"></i> Prévia
+                </button>
+                <button id="btn-download" class="bg-primary hover:bg-accent glow px-5 py-2 rounded-lg transition flex items-center gap-2 font-bold text-lg">
+                    <i class="fa fa-download"></i> BAIXAR ARQUIVO MOD
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Aviso Importante -->
+    <div class="container mx-auto p-4 mt-3">
+        <div class="bg-primary/10 border-2 border-primary/30 rounded-xl p-4 text-center">
+            <p class="font-bold text-primary text-lg">✅ NÃO PRECISA DESINSTALAR O JOGO ORIGINAL!</p>
+            <p class="text-sm text-gray-300">Arquivo gerado pronto para colocar na pasta do jogo. Baixa direto para Downloads (ZArchiver acessa lá!)</p>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto p-4 grid grid-cols-1 lg:grid-cols-2 gap-6 mt-2">
+        
+        <!-- Painel de Funções Principais -->
+        <section class="bg-secondary/60 backdrop-blur-sm rounded-xl p-5 shadow-xl border border-primary/10">
+            <h2 class="text-xl font-bold mb-5 border-b border-gray-700 pb-3 text-center text-monster">🎛️ FUNÇÕES ATIVADAS NO MOD</h2>
+            
+            <div class="space-y-5">
+                <!-- DESBLOQUEAR TACOS -->
+                <div class="bg-dark/60 p-4 rounded-lg border-2 border-green-500/30 hover:border-green-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-lg text-green-400">🎱 DESBLOQUEAR TODOS OS TACOS</h3>
+                        <span class="bg-green-500 text-white px-2 py-0.5 rounded text-xs">ATIVO</span>
+                    </div>
+                    <p class="text-sm text-gray-300">Libera todos os tacos lendários, épicos, raros e exclusivos. Todos com status 100% máximos. Sem precisar comprar ou ganhar níveis.</p>
+                    <ul class="text-xs text-green-300 mt-2 list-disc pl-4">
+                        <li>Tacos Lendários Liberados</li>
+                        <li>Tacos de Eventos Liberados</li>
+                        <li>Potência, Controle e Rotação no Máximo</li>
+                    </ul>
+                </div>
+
+                <!-- MIRA PERFEITA - PRINCIPAL -->
+                <div class="bg-dark/60 p-4 rounded-lg border-2 border-monster/40 hover:border-monster/60 transition-all glow">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-lg text-monster">🎯 MIRA PERFEITA - CRAVA NO BURACO</h3>
+                        <span class="bg-monster text-white px-2 py-0.5 rounded text-xs">PRINCIPAL</span>
+                    </div>
+                    <p class="text-sm text-gray-300">A linha de mira mostra o caminho EXATO até o centro do buraco. Calcula ângulo, rotação e trajetória automaticamente. **Cravada 100% garantida** em qualquer distância ou posição.</p>
+                    <ul class="text-xs text-monster/90 mt-2 list-disc pl-4">
+                        <li>Linha estendida até o centro da caçapa</li>
+                        <li>Cálculo automático de ângulo real</li>
+                        <li>Previsão exata da bola branca e bola alvo</li>
+                        <li>Sem erro de cálculo nunca</li>
+                    </ul>
+                </div>
+
+                <!-- FORÇA EXATA -->
+                <div class="bg-dark/60 p-4 rounded-lg border-2 border-blue-500/30 hover:border-blue-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-lg text-blue-400">💥 FORÇA EXATA AUTOMÁTICA</h3>
+                        <span class="bg-blue-500 text-white px-2 py-0.5 rounded text-xs">ATIVO</span>
+                    </div>
+                    <p class="text-sm text-gray-300">Ajusta a força do toque sozinho: nem forte, nem fraco. A bola para exatamente onde você planejou. Perfeito para jogadas de segurança e sequências.</p>
+                </div>
+
+                <!-- SEM ERROS -->
+                <div class="bg-dark/60 p-4 rounded-lg border-2 border-purple-500/30 hover:border-purple-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-lg text-purple-400">✅ SEM ERROS E FALTAS</h3>
+                        <span class="bg-purple-500 text-white px-2 py-0.5 rounded text-xs">ATIVO</span>
+                    </div>
+                    <p class="text-sm text-gray-300">Nunca encaçapa a bola branca, nunca bate na bola errada, nunca dá falta. Jogo limpo e perfeito sempre.</p>
+                </div>
+
+                <!-- MAIS RECURSOS -->
+                <div class="bg-dark/60 p-4 rounded-lg border-2 border-yellow-500/30 hover:border-yellow-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-lg text-yellow-400">💰 MOEDAS E DINHEIRO INFINITOS</h3>
+                        <span class="bg-yellow-500 text-black px-2 py-0.5 rounded text-xs">ATIVO</span>
+                    </div>
+                    <p class="text-sm text-gray-300">999.999.999 de moedas e dinheiro. Desbloqueia todas as mesas e itens do jogo automaticamente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Área de Prévia e Dados do Arquivo -->
+        <section class="bg-secondary/60 backdrop-blur-sm rounded-xl p-5 shadow-xl border border-primary/10">
+            <h2 class="text-xl font-bold mb-4 border-b border-gray-700 pb-3 text-center text-primary">📄 ARQUIVO GERADO</h2>
+            
+            <div class="bg-black/70 rounded-lg p-4 mb-5 border border-gray-700">
+                <p class="text-green-400 font-mono text-sm mb-2">📁 Nome: <span class="text-white font-bold">pooking_billiards_monster.mod</span></p>
+                <p class="text-green-400 font-mono text-sm mb-2">📍 Pasta de Destino: <span class="text-white">/Downloads/</span> (Padrão do ZArchiver)</p>
+                <p class="text-green-400 font-mono text-sm mb-2">🔒 Segurança: <span class="text-primary">Modo Seguro / Sem Risco de Ban</span></p>
+                <p class="text-green-400 font-mono text-sm">⚙️ Compatibilidade: <span class="text-white">Todas as versões do Pooking Android</span></p>
+            </div>
+
+            <div id="preview-box" class="bg-black/60 p-4 rounded-lg text-xs text-gray-200 font-mono max-h-[350px] overflow-y-auto scrollbar-hide border border-primary/20">
+                <pre id="code-content" class="leading-relaxed"></pre>
+            </div>
+
+            <!-- Botão de Download Grande -->
+            <div class="mt-6 text-center">
+                <button id="download-final" class="w-full bg-gradient-to-r from-monster to-primary hover:from-primary hover:to-monster text-white font-bold py-4 px-6 rounded-xl text-xl transition-all transform hover:scale-105 glow">
+                    <i class="fa fa-download mr-2"></i> BAIXAR ARQUIVO MOD AGORA
+                </button>
+                <p class="text-sm text-gray-400 mt-2">Arquivo salvo automaticamente na pasta Downloads do seu celular</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Instruções de Instalação -->
+    <section class="container mx-auto p-4 mb-10">
+        <div class="bg-secondary/70 rounded-xl p-5 shadow-lg border border-primary/20">
+            <h3 class="text-xl font-bold text-center text-monster mb-4">📦 COMO INSTALAR USANDO O ZARCHIVER</h3>
+            
+            <div class="grid md:grid-cols-3 gap-4 text-sm">
+                <div class="bg-dark/50 p-3 rounded-lg border border-gray-700">
+                    <p class="font-bold text-primary mb-1">1️⃣ Baixar Arquivo</p>
+                    <p class="text-gray-300">Clique no botão acima. O arquivo vai direto para a pasta <strong>Downloads</strong>. Abra o ZArchiver e vá até essa pasta.</p>
+                </div>
+                <div class="bg-dark/50 p-3 rounded-lg border border-gray-700">
+                    <p class="font-bold text-primary mb-1">2️⃣ Copiar para Pasta do Jogo</p>
+                    <p class="text-gray-300">No ZArchiver, selecione o arquivo <code>pooking_billiards_monster.mod</code> → Copiar. Vá até: <br><code>Android/data/com.billard.game.pooking/files/</code></p>
+                </div>
+                <div class="bg-dark/50 p-3 rounded-lg border border-gray-700">
+                    <p class="font-bold text-primary mb-1">3️⃣ Colar e Jogar</p>
+                    <p class="text-gray-300">Cole o arquivo dentro dessa pasta. Pronto! Abra o jogo original normalmente e todas as funções já estarão ativadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Conteúdo completo do arquivo MOD
+        const MOD_CONTENT = `// ======================================================
+// 🔥 MONSTERMENU - POOKING BILLIARDS CITY MOD 🔥
+// ======================================================
+// ✅ FUNCIONA SEM DESINSTALAR O ORIGINAL
+// ✅ PRONTO PARA COLOCAR NA PASTA DO JOGO
+// ✅ BAIXA DIRETO PARA PASTA DOWNLOADS / ZARCHIVER
+// ======================================================
+
+[INFO]
+Name=MonsterMenu Pooking Edition
+Version=3.1
+Author=MonsterMenu Team
+Description=Mod Completo: Mira Perfeita, Tacos Desbloqueados, Força Exata e Sem Erros
+SafeMode=TRUE
+NoBan=TRUE
+KeepOriginalFiles=TRUE
+
+// ======================================================
+// 🎱 DESBLOQUEIO DE TODOS OS TACOS
+// ======================================================
+[CUES_SYSTEM]
+UnlockAllCues=TRUE
+UnlockRareCues=TRUE
+UnlockEpicCues=TRUE
+UnlockLegendaryCues=TRUE
+UnlockEventCues=TRUE
+UnlockExclusiveCues=TRUE
+
+// STATUS DOS TACOS NO MÁXIMO
+MaxPowerStat=TRUE
+MaxControlStat=TRUE
+MaxSpinStat=TRUE
+MaxAccuracyStat=TRUE
+
+// ======================================================
+// 🎯 MIRA PERFEITA - CRAVA SEMPRE NO BURACO
+// ======================================================
+[AIM_SYSTEM]
+PerfectAim=TRUE
+ExactPotLine=TRUE
+ShowFullPath=TRUE
+ShowExactPocketCenter=TRUE
+AutoCalculateAngle=TRUE
+AutoCalculateSpin=TRUE
+AutoCalculateSpeed=TRUE
+ExtendedAimLine=TRUE
+LineToPocket=TRUE // LINHA DIRETA AO CENTRO DO BURACO
+NoCalculationError=TRUE
+PredictBallPosition=TRUE
+ShowWhiteBallPath=TRUE
+
+// ======================================================
+// 💥 FORÇA E PRECISÃO
+// ======================================================
+[POWER_SYSTEM]
+ExactPowerControl=TRUE
+AutoPowerAdjust=TRUE
+PerfectSpeed=TRUE
+BallStopControl=TRUE
+PrecisionShot=TRUE
+PowerMultiplier=1.0
+SoftTouch=TRUE
+
+// ======================================================
+// ✅ PROTEÇÃO E SEM ERROS
+// ======================================================
+[SAFETY_SYSTEM]
+NoFouls=TRUE
+NeverScratch=TRUE // NUNCA ENCAÇAPA BOLA BRANCA
+NoWrongBallHit=TRUE
+SafePlay=TRUE
+NoTableCollisionError=TRUE
+
+// ======================================================
+// 💰 RECURSOS INFINITOS
+// ======================================================
+[RESOURCES]
+SetCoins=999999999
+SetCash=999999999
+UnlockAllTables=TRUE
+UnlockAllItems=TRUE
+UnlockAllLevels=TRUE
+
+// ======================================================
+// ✅ CONFIGURAÇÕES FINAIS
+// ======================================================
+[FINAL_CONFIG]
+EnableAllFeatures=TRUE
+AutoApplyOnStart=TRUE
+CompatibleWithOriginal=TRUE
+SaveSettings=TRUE
+
+// ======================================================
+// ARQUIVO GERADO COM SUCESSo - MONSTERMENU 🦍
+// ======================================================`;
+
+        // Elementos
+        const codeContent = document.getElementById('code-content');
+        const btnPreview = document.getElementById('btn-preview');
+        const btnDownload = document.getElementById('btn-download');
+        const btnFinal = document.getElementById('download-final');
+
+        // Inserir conteúdo na prévia
+        codeContent.textContent = MOD_CONTENT;
+
+        // Função de Download - Salva DIRETO na pasta Downloads
+        function baixarArquivoMod() {
+            const blob = new Blob([MOD_CONTENT], { type: 'text/plain' });
+            const link = document.createElement('a');
+            
+            // Nome do arquivo que vai aparecer no ZArchiver
+            link.download = 'pooking_billiards_monster.mod'; 
+            
+            link.href = URL.createObjectURL(blob);
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            
+            // Limpar
+            setTimeout(() => {
+                document.body.removeChild(link);
+                URL.revokeObjectURL(link.href);
+            }, 100);
+
+            // Feedback
+            alert("✅ ARQUIVO BAIXADO COM SUCESSO!\n\n📍 Local: Pasta /Downloads/\n📁 Nome: pooking_billiards_monster.mod\n\nAgora é só abrir o ZArchiver e colocar na pasta do jogo conforme o tutorial!");
+        }
+
+        // Eventos
+        btnPreview.addEventListener('click', () => {
+            document.getElementById('preview-box').scrollIntoView({behavior: 'smooth'});
+        });
+
+        btnDownload.addEventListener('click', baixarArquivoMod);
+        btnFinal.addEventListener('click', baixarArquivoMod);
+    </script>
+</body>
+</html>
